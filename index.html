@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Message For You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: linear-gradient(160deg, #fff0f5 0%, #fff8f0 50%, #f5f0ff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+      font-family: 'Lato', sans-serif;
+    }
+
+    .petals-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      opacity: 0.18;
+      animation: floatPetal linear infinite;
+    }
+
+    @keyframes floatPetal {
+      0%   { transform: translateY(-40px) rotate(0deg); opacity: 0.18; }
+      50%  { opacity: 0.28; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0.08; }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.93);
+      border-radius: 28px;
+      box-shadow: 0 8px 40px rgba(220,100,120,0.13), 0 2px 8px rgba(180,80,120,0.07);
+      padding: 36px 32px 32px;
+      max-width: 480px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      border: 1.5px solid rgba(230,160,180,0.25);
+    }
+
+    .corner-flower {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .cf-tl { top: 12px; left: 16px; transform: rotate(-20deg); }
+    .cf-tr { top: 12px; right: 16px; transform: rotate(20deg); }
+    .cf-bl { bottom: 12px; left: 16px; transform: rotate(15deg); }
+    .cf-br { bottom: 12px; right: 16px; transform: rotate(-15deg); }
+
+    /* Envelope */
+    .envelope-outer {
+      display: inline-block;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .envelope-outer:hover { transform: scale(1.06); }
+
+    .envelope-shape {
+      width: 260px;
+      height: 170px;
+      background: linear-gradient(160deg, #ff8fab, #ff6080);
+      border-radius: 10px;
+      position: relative;
+      margin: 0 auto;
+      box-shadow: 0 8px 28px rgba(220,80,110,0.25);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0; left: 0;
+      width: 0; height: 0;
+      border-left: 130px solid transparent;
+      border-right: 130px solid transparent;
+      border-top: 90px solid #e04060;
+      transform-origin: top;
+      transition: transform 0.4s ease 0.2s;
+      z-index: 3;
+    }
+
+    .envelope-shape.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+
+    .seal {
+      position: absolute;
+      top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2.4rem;
+      z-index: 4;
+      transition: opacity 0.3s;
+    }
+    .envelope-shape.open .seal { opacity: 0; pointer-events: none; }
+
+    .open-hint {
+      margin-top: 18px;
+      color: #d0607a;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* Letter Content */
+    .floral-top {
+      font-size: 2rem;
+      letter-spacing: 6px;
+      line-height: 1;
+      color: #e07090;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: #c0385a;
+      margin-bottom: 6px;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #ffe8ef, #fff0e6);
+      color: #c0385a;
+      padding: 7px 20px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 12px 0 20px;
+      border: 1.5px dashed #f4a0b8;
+      letter-spacing: 0.3px;
+    }
+
+    .media-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .media-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2.5px solid #f4d0db;
+      background: #fff5f8;
+    }
+
+    .media-frame img,
+    .media-frame video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .floral-divider {
+      font-size: 1.1rem;
+      letter-spacing: 8px;
+      color: #e8a0b8;
+      margin: 0 0 20px;
+    }
+
+    .message-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #8a4060;
+      font-size: 0.97rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+      padding: 0 8px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      min-height: 56px;
+    }
+
+    .btn {
+      padding: 13px 36px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Lato', sans-serif;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+      letter-spacing: 0.5px;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff6f91, #ff9472);
+      color: white;
+      box-shadow: 0 4px 18px rgba(255,100,130,0.35);
+    }
+    #yesBtn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 6px 24px rgba(255,100,130,0.5);
+    }
+
+    #noBtn {
+      background: white;
+      color: #d0607a;
+      border: 2px solid #f4a0b8;
+      position: relative;
+      z-index: 999;
+    }
+    #noBtn:hover { background: #fff5f8; }
+
+    /* Success Screen */
+    .success-screen { display: none; padding: 10px 0; }
+
+    .success-screen .big-flowers {
+      font-size: 2.6rem;
+      letter-spacing: 8px;
+      margin-bottom: 12px;
+    }
+
+    .success-screen h2 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #c0385a;
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .success-screen p {
+      color: #8a4060;
+      font-size: 1rem;
+      line-height: 1.7;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    .success-flowers {
+      margin-top: 18px;
+      font-size: 1.8rem;
+      letter-spacing: 10px;
+    }
+
+    @keyframes popIn {
+      0%   { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="petals-bg" id="petalsLayer"></div>
+
+  <div class="card">
+    <div class="corner-flower cf-tl">🌸</div>
+    <div class="corner-flower cf-tr">🌷</div>
+    <div class="corner-flower cf-bl">🌹</div>
+    <div class="corner-flower cf-br">🌺</div>
+
+    <!-- Envelope Section -->
+    <div id="envelopeSection">
+      <div class="envelope-outer" onclick="openEnvelope()">
+        <div class="envelope-shape" id="envShape">
+          <div class="envelope-flap"></div>
+          <div class="seal">💌</div>
+        </div>
+      </div>
+      <p class="open-hint">You have a letter — click to open 🌸</p>
+    </div>
+
+    <!-- Letter Content -->
+    <div id="letterContent" style="display:none;">
+      <div class="floral-top">🌹 🌷 🌸</div>
+      <h1>Will you be my Date?</h1>
+      <div class="date-pill">🌷 Friday, May 22, 2026</div>
+
+      <div class="media-stack">
+        <div class="media-frame">
+          <!-- Replace this src with your own photo -->
+          
+        </div>
+        <div class="media-frame">
+          <!-- Replace date.mp4 with your own video file -->
+          <video controls>
+            <source src="date.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+
+      <div class="floral-divider">✿ ✾ ✿</div>
+
+      <!-- Customize this message! -->
+      <p class="message-text">"Every moment feels warmer with you around. I'd love nothing more than to share this special evening with you..."</p>
+
+      <div class="btn-row">
+        <button class="btn" id="yesBtn" onclick="sayYes()">Yes! 💖</button>
+        <button class="btn" id="noBtn" onmouseover="dodgeBtn()" onclick="dodgeBtn()">No 😢</button>
+      </div>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="success-screen" id="successScreen">
+      <div class="big-flowers">🌹 💖 🌸</div>
+      <h2>You said yes!</h2>
+      <p>You've just made me the happiest person alive. 🥰<br>I can't wait for Friday — see you then!</p>
+      <div class="success-flowers">🌷🌺🌸🌹💐</div>
+    </div>
+  </div>
+
+  <script>
+    // Generate floating petals background
+    const petals = ['🌸','🌷','🌺','🌹','💮','✿','🪷'];
+    const layer = document.getElementById('petalsLayer');
+
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = petals[Math.floor(Math.random() * petals.length)];
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.fontSize = (16 + Math.random() * 18) + 'px';
+      p.style.animationDuration = (10 + Math.random() * 18) + 's';
+      p.style.animationDelay = (Math.random() * 12) + 's';
+      p.style.opacity = 0.12 + Math.random() * 0.18;
+      layer.appendChild(p);
+    }
+
+    // Open the envelope
+    function openEnvelope() {
+      document.getElementById('envShape').classList.add('open');
+      setTimeout(() => {
+        document.getElementById('envelopeSection').style.display = 'none';
+        const lc = document.getElementById('letterContent');
+        lc.style.display = 'block';
+        lc.style.opacity = 0;
+        lc.style.transform = 'translateY(18px)';
+        lc.style.transition = 'opacity 0.55s, transform 0.55s';
+        requestAnimationFrame(() => {
+          lc.style.opacity = 1;
+          lc.style.transform = 'translateY(0)';
+        });
+      }, 650);
+    }
+
+    // Dodge the No button
+    function dodgeBtn() {
+      const btn = document.getElementById('noBtn');
+      const bw = btn.offsetWidth + 20;
+      const bh = btn.offsetHeight + 20;
+      const rx = Math.floor(Math.random() * (window.innerWidth - bw));
+      const ry = Math.floor(Math.random() * (window.innerHeight - bh));
+      btn.style.position = 'fixed';
+      btn.style.left = rx + 'px';
+      btn.style.top = ry + 'px';
+    }
+
+    // Say yes!
+    function sayYes() {
+      document.getElementById('letterContent').style.display = 'none';
+      document.getElementById('noBtn').style.display = 'none';
+      const s = document.getElementById('successScreen');
+      s.style.display = 'block';
+      s.style.animation = 'popIn 0.55s cubic-bezier(0.175,0.885,0.32,1.275)';
+    }
+  </script>
+
+</body>
+</html>
